@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RescueBite - AI Powered Food Waste Management App">
+    <title>RescueBite | Reducing waste, rescuing hope</title>
+    <!-- Modern Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-light">
+    <!-- Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-wrapper">
+                    <div class="logo">
+                        <i class="fa-solid fa-leaf text-green"></i>
+                        <span>RescueBite</span>
+                    </div>
+                    <p class="slogan">Reducing waste, rescuing hope</p>
+                </div>
+                <button class="mobile-toggle" id="mobile-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#donate" class="nav-item" data-view="donate">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <span>Donate Food</span>
+                </a>
+                <a href="#rescue" class="nav-item" data-view="rescue">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Rescue Center</span>
+                </a>
+                <a href="#leaderboard" class="nav-item" data-view="leaderboard">
+                    <i class="fa-solid fa-medal"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-view="analytics">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>AI Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">GU</div>
+                    <div class="user-info">
+                        <span class="user-name">Guest User (Unknown)</span>
+                        <span class="user-role">Not Logged In</span>
+                    </div>
+                </div>
+                <!-- Hope Points Mini Display -->
+                <div class="hope-points-mini">
+                    <i class="fa-solid fa-star text-orange"></i>
+                    <span id="nav-hope-points">1,250 Hope Points</span>
+                </div>
+            </div>
+            <!-- Auth Trigger Button for Demo -->
+            <button class="btn btn-outline w-100" id="open-register-modal"
+                style="margin: 16px; width: calc(100% - 32px); padding: 10px;">
+                <i class="fa-solid fa-user-plus"></i> Register Facility
+            </button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <button class="ai-insight-btn" id="ai-insight-toggle">
+                        <i class="fa-solid fa-wand-magic-sparkles text-orange"></i>
+                        <span>AI Insights</span>
+                    </button>
+                    <button class="notification-btn" id="notification-bell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge" id="notification-badge">3</span>
+                    </button>
+                </div>
+
+                <!-- Notification Dropdown -->
+                <div class="notification-dropdown hidden" id="notification-dropdown">
+                    <div class="dropdown-header">
+                        <h3>Notifications</h3>
+                        <button class="clear-all" id="clear-notifications">Clear</button>
+                    </div>
+                    <div class="dropdown-body" id="notification-list">
+                        <!-- Notifications populated here -->
+                    </div>
+                </div>
+            </header>
+
+            <div class="view-container" id="view-container">
+                <!-- Dynamic View Content Injected Here -->
+            </div>
+        </main>
+
+        <!-- AI Assistant Sidebar Overlay -->
+        <aside class="ai-assistant-panel hidden" id="ai-assistant-panel">
+            <div class="ai-panel-header">
+                <h3><i class="fa-solid fa-robot"></i> AI Assistant</h3>
+                <button class="close-btn" id="close-ai-panel"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="ai-panel-body" id="ai-insights-content">
+                <!-- AI insights populated here -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Auth Modal / Overlay -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-container glassmorphism">
+            <div class="auth-left">
+                <div class="auth-branding">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h2>RescueBite</h2>
+                </div>
+                <h3>Join the Movement against Food Waste.</h3>
+                <p>Connect with local facilities to donate surplus food or rescue it for the community.</p>
+                <div class="auth-stats mt-4">
+                    <div class="stat"><i class="fa-solid fa-utensils"></i> Millions of meals saved</div>
+                    <div class="stat"><i class="fa-solid fa-tree"></i> Tons of CO₂ reduced</div>
+                </div>
+            </div>
+            <div class="auth-right">
+                <button class="close-btn" id="close-auth"><i class="fa-solid fa-xmark"></i></button>
+
+                <div class="auth-header mb-3">
+                    <h2>Create an Account</h2>
+                    <p class="text-muted">Register to start donating or rescuing food.</p>
+                </div>
+
+                <!-- Register Form -->
+                <form id="register-form">
+                    <div class="form-group mb-3">
+                        <label>Who are you?</label>
+                        <div class="role-selector">
+                            <label class="role-card">
+                                <input type="radio" name="userRole" value="Restaurant" checked>
+                                <div class="role-content">
+                                    <i class="fa-solid fa-utensils text-orange"></i>
+                                    <span>Restaurant / Cafe</span>
+                                </div>
+                            </label>
+                            <label class="role-card">
+                                <input type="radio" name="userRole" value="NGO">
+                                <div class="role-content">
+                                    <i class="fa-solid fa-hand-holding-heart text-green"></i>
+                                    <span>NGO / Shelter</span>
+                                </div>
+                            </label>
+                            <label class="role-card">
+                                <input type="radio" name="userRole" value="Mess">
+                                <div class="role-content">
+                                    <i class="fa-solid fa-building-user text-blue"></i>
+                                    <span>Hostel / Mess</span>
+                                </div>
+                            </label>
+                            <label class="role-card">
+                                <input type="radio" name="userRole" value="Household">
+                                <div class="role-content">
+                                    <i class="fa-solid fa-house-chimney text-purple"></i>
+                                    <span>Household</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label>Facility / Full Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="e.g. Daily Apple or John Doe"
+                            required>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label>Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="grid-cols-2 gap-4 mb-2">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div style="position: relative;">
+                                <input type="password" name="password" id="reg-password" class="form-control"
+                                    placeholder="********" required style="padding-right: 40px;">
+                                <button type="button" id="toggle-password"
+                                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); font-size: 1.1rem; padding: 0; outline: none;">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Location (Pin Code)</label>
+                            <input type="text" name="pincode" class="form-control" placeholder="e.g. 10001" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100"
+                        style="width: 100%; justify-content: center; padding: 14px; margin-top: 10px; font-size: 1.1rem;">
+                        Create Account
+                    </button>
+
+                    <div style="text-align: center; margin-top: 16px; font-size: 0.9rem;">
+                        Already have an account? <a href="#" id="switch-to-login" class="text-green"
+                            style="font-weight:600;">Log In</a>
+                    </div>
+                </form>
+
+                <!-- Login Form (Initially Hidden) -->
+                <form id="login-form" class="hidden">
+                    <div class="form-group mb-3">
+                        <label>Email Address</label>
+                        <input type="email" name="loginEmail" class="form-control" placeholder="you@example.com"
+                            required>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label>Password</label>
+                        <input type="password" name="loginPassword" class="form-control" placeholder="********"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100"
+                        style="width: 100%; justify-content: center; padding: 14px; margin-top: 10px; font-size: 1.1rem;">
+                        Log In
+                    </button>
+
+                    <div style="text-align: center; margin-top: 16px; font-size: 0.9rem;">
+                        Don't have an account yet? <a href="#" id="switch-to-register" class="text-green"
+                            style="font-weight:600;">Create Account</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Overlay -->
+    <div class="auth-overlay hidden" id="cert-overlay" style="z-index: 10000; align-items:center;">
+        <div class="auth-container"
+            style="background: white; max-width: 800px; padding: 40px; text-align: center; border: 8px solid var(--primary-green); border-radius: 12px; position:relative; box-shadow: 0 20px 40px rgba(0,0,0,0.3), inset 0 0 0 2px var(--accent-orange); flex-direction: column;">
+            <button class="close-btn" id="close-cert"
+                style="position: absolute; top: 16px; right: 24px; font-size: 1.5rem; color: var(--text-muted);"><i
+                    class="fa-solid fa-xmark"></i></button>
+
+            <div style="font-size: 3rem; color: var(--accent-orange); margin-bottom: 8px;"><i
+                    class="fa-solid fa-certificate"></i></div>
+            <h1
+                style="font-family: var(--font-heading); font-size: 2.5rem; text-transform: uppercase; color: var(--primary-dark); letter-spacing: 2px; margin-bottom: 24px;">
+                Certificate of Global Impact</h1>
+
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 12px; font-style: italic;">This
+                certificate is proudly awarded to</p>
+            <h2 id="cert-name"
+                style="font-size: 2.5rem; color: var(--text-main); font-weight: 700; margin-bottom: 8px; font-family: 'Times New Roman', serif; text-decoration: underline; text-decoration-color: var(--primary-green); text-underline-offset: 8px;">
+                Facility Name</h2>
+            <p id="cert-role"
+                style="font-size: 1rem; color: var(--text-muted); margin-bottom: 32px; text-transform: uppercase; letter-spacing: 1px;">
+                Food Hero</p>
+
+            <p
+                style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 32px; line-height: 1.6; max-width: 600px; margin-left: auto; margin-right: auto;">
+                In recognition of your outstanding dedication to eliminating food waste. Through your contributions to
+                the <strong>RescueBite Network</strong>, you have actively fought against hunger and demonstrated a
+                profound commitment to environmental sustainability.
+            </p>
+
+            <div style="display: flex; justify-content: center; gap: 32px; margin-bottom: 32px;">
+                <div style="text-align: center;">
+                    <div id="cert-meals" style="font-size: 2rem; font-weight: 700; color: var(--primary-green);">0</div>
+                    <div
+                        style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+                        Meals Saved</div>
+                </div>
+                <div
+                    style="text-align: center; border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); padding: 0 32px;">
+                    <div id="cert-waste" style="font-size: 2rem; font-weight: 700; color: #3498db;">0</div>
+                    <div
+                        style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+                        Kg Waste Prevented</div>
+                </div>
+                <div style="text-align: center;">
+                    <div id="cert-co2" style="font-size: 2rem; font-weight: 700; color: var(--accent-orange);">0</div>
+                    <div
+                        style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">
+                        Kg CO₂ Reduced</div>
+                </div>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 24px; border-top: 1px dashed var(--border-color);">
+                <div style="text-align: left;">
+                    <div style="font-weight: 700; color: var(--text-main); font-size: 1.1rem; font-family: cursive;">
+                        RescueBite Admin</div>
+                    <div
+                        style="font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 4px;">
+                        Authorized Signature</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 2rem; color: var(--primary-green); opacity: 0.3;"><i
+                            class="fa-solid fa-leaf"></i></div>
+                    <div id="cert-date" style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">Dated:
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
